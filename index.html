@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Secure Access AI – Working Prototype</title>
+<style>
+:root{--bg:#f4f7f6;--card:#fff;--ink:#16222b;--mut:#5b6770;--navy:#0b3c5d;--green:#2e9e5b;--yel:#f2b705;--red:#d6402b;--line:#dde5e2;--screen:#082a42;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a22;--card:#16262f;--ink:#e8f0f3;--mut:#9fb0b8;--line:#27404c;--navy:#1d5f8a}}
+html,body{height:auto}body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,Arial,sans-serif;line-height:1.4}
+*{box-sizing:border-box}.wrap{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:0 0 2px}.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tab{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+select,textarea,button.b{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:8px 10px}
+textarea{width:100%;min-height:70px;resize:vertical}
+button.b{cursor:pointer}button.pri{background:var(--green);border-color:var(--green);color:#fff;font-weight:bold}
+.chip{font-size:13px;padding:6px 9px;border-radius:99px;cursor:pointer}
+.dev{background:var(--navy);border-radius:22px;padding:14px;color:#fff}
+.scr{background:var(--screen);border-radius:14px;padding:14px;text-align:center;min-height:150px}
+.big{font-size:54px;line-height:1.1}.msg{font-size:17px;font-weight:bold;margin-top:6px}.say{font-size:14px;opacity:.9;margin-top:6px}
+.wave{display:flex;gap:4px;justify-content:center;align-items:center;height:28px;margin-top:8px}.wave i{width:5px;height:6px;background:var(--yel);border-radius:3px}
+.wave.on i{animation:w .6s infinite ease-in-out}.wave.on i:nth-child(2n){animation-delay:.15s}.wave.on i:nth-child(3n){animation-delay:.3s}
+@keyframes w{50%{height:26px}}
+.steps{display:flex;gap:6px;margin:10px 0}.st{flex:1;text-align:center;padding:8px 2px;border-radius:10px;font-size:13px;background:var(--line);color:var(--mut)}
+.st.on{background:var(--yel);color:#222;font-weight:bold}.st.done{background:var(--green);color:#fff}
+.houses{display:flex;gap:8px;flex-wrap:wrap}.h{width:44px;height:44px;border-radius:10px;background:var(--line);display:grid;place-items:center;font-size:20px;transition:.3s}
+.h.w{background:var(--yel)}
+.feed div{padding:8px 10px;border-radius:8px;background:var(--bg);margin-bottom:6px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{text-align:center;background:var(--bg);border-radius:10px;padding:10px}.stat b{font-size:26px;display:block}
+.bar{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0}.bar span.l{width:150px}.bar .t{flex:1;background:var(--line);border-radius:6px;height:12px}.bar .f{height:12px;border-radius:6px;background:var(--red)}
+.rep{border-left:5px solid var(--red);padding:6px 10px;background:var(--bg);border-radius:8px;margin-bottom:6px;font-size:14px}.rep.s{border-color:var(--yel)}
+.tag{font-size:12px;padding:2px 7px;border-radius:99px;background:var(--line);color:var(--mut)}
+.note{font-size:13px;color:var(--mut)}.hide{display:none}
+</style></head><body><div class="wrap">
+<h1>Secure Access AI</h1>
+<p class="sub">Working prototype: voice-first fraud protection for rural communities (SDG 10)</p>
+<div class="tabs"><button class="tab on" id="tb1">SecureVoice Box</button><button class="tab" id="tb2">Organization dashboard</button></div>
+
+<div id="v1">
+ <div class="card row">
+  <label>Language <select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="ta">தமிழ்</option></select></label>
+  <button class="b" id="net">Network: Online</button>
+  <span class="note grow" id="q">Report queue: 0</span>
+ </div>
+ <div class="dev">
+  <div class="scr"><div class="big" id="ic">🛡️</div><div class="msg" id="ms">Ready. Listening for suspicious calls and messages.</div><div class="say" id="sy"></div><div class="wave" id="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="steps"><div class="st" id="s0">1 Detect</div><div class="st" id="s1">2 Warn</div><div class="st" id="s2">3 Report</div><div class="st" id="s3">4 Alert</div></div>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <b>Simulate an incoming call or message</b>
+  <div class="row" style="margin:8px 0" id="chips"></div>
+  <textarea id="tx" placeholder="Type or pick a message the device hears…"></textarea>
+  <div class="row" style="margin-top:8px"><button class="b pri" id="go">Check with on-device AI</button><select id="cid"><option value="1">Bank helpline (registered)</option><option value="2">Panchayat office (registered)</option><option value="0">Unknown number</option></select><button class="b" id="vf">Verify caller</button><span class="note grow">Detection runs locally, so it works with no network.</span></div>
+ </div>
+ <div class="card"><b>Village network</b><p class="note" style="margin:4px 0 8px">Nearby devices receive a warning the moment one is raised.</p><div class="houses" id="hs"></div></div>
+ <div class="card"><b>Village alerts</b><div class="feed" id="fd" style="margin-top:8px"><div class="note">No alerts yet.</div></div></div>
+</div>
+
+<div id="v2" class="hide">
+ <div class="card"><div class="stats"><div class="stat"><b id="n1">0</b>reports received</div><div class="stat"><b id="n2">0</b>high risk</div><div class="stat"><b id="n3">0</b>waiting on devices</div></div></div>
+ <div class="card"><b>Emerging scam types</b><div id="bars" style="margin-top:6px"><div class="note">No reports yet. Run a check on the Box tab.</div></div>
+  <button class="b pri" id="bc" style="margin-top:10px">Broadcast targeted warning to villages</button></div>
+ <div class="card"><b>Incoming reports</b><div id="rl" style="margin-top:8px"><div class="note">Nothing received.</div></div></div>
+ <p class="note">Loop: people report → institutions see → warnings return → trust grows.</p>
+</div>
+<p class="note">Prototype note: detection here is a keyword-based demo model; production would use a compact trained model on the device.</p>
+</div>
+<script>
+var G={'OTP / PIN theft':['otp','pin','cvv','password','passcode'],'Fake KYC / bank block':['kyc','blocked','suspended','aadhaar','verify','bank','account'],'Lottery / prize fee':['lottery','prize','winner','won','lucky','gift','fee'],'Impersonation / threat':['arrest','police','customs','refund','urgent','immediately','link']};
+var STRONG=['otp','pin','cvv','password','lottery','arrest','kyc'];
+var TXT={en:{scam:'Danger! This looks like a scam. Do not share your OTP or PIN.',sus:'Be careful. This message looks suspicious. Verify before you act.',safe:'No danger found. This looks safe.',al:'Warning from a neighbour’s device: scam going around. Do not share OTP or PIN.'},
+hi:{scam:'ख़तरा! यह धोखाधड़ी लगती है। अपना OTP या पिन किसी को न बताएं।',sus:'सावधान रहें। यह संदेश संदिग्ध लगता है। कुछ करने से पहले जांच लें।',safe:'कोई ख़तरा नहीं मिला। यह सुरक्षित लगता है।',al:'पड़ोस के उपकरण से चेतावनी: इलाके में ठगी चल रही है। OTP या पिन न बताएं।'},
+ta:{scam:'ஆபத்து! இது மோசடி போல் தெரிகிறது. உங்கள் OTP அல்லது PIN ஐ யாரிடமும் சொல்லாதீர்கள்.',sus:'கவனம். இந்தச் செய்தி சந்தேகமாக உள்ளது. செயல்படும் முன் சரிபாருங்கள்.',safe:'ஆபத்து எதுவும் இல்லை. இது பாதுகாப்பானது.',al:'அருகிலுள்ள சாதனத்திலிருந்து எச்சரிக்கை: மோசடி நடக்கிறது. OTP, PIN சொல்லாதீர்கள்.'}};
+var VT={en:{ok:'This caller is verified and trusted.',no:'This caller is not verified. Do not share personal details.'},hi:{ok:'यह कॉलर सत्यापित और भरोसेमंद है।',no:'यह कॉलर सत्यापित नहीं है। अपनी निजी जानकारी न दें।'},ta:{ok:'இந்த அழைப்பாளர் சரிபார்க்கப்பட்டவர்.',no:'இந்த அழைப்பாளர் சரிபார்க்கப்படவில்லை. தனிப்பட்ட தகவல்களைத் தர வேண்டாம்.'}};
+var SAMPLES=[['📞 Bank call','Your bank account is blocked. Share the OTP immediately to verify your KYC.'],['📩 Lottery SMS','Congratulations, you won a lucky prize! Pay a small fee to claim your gift.'],['👮 Fake police','This is the police. Pay now or face arrest. Click the link urgently.'],['✅ Family call','Hello, are you coming for dinner on Sunday? Bring some rice.']];
+var S={online:true,queue:[],reports:[],busy:false,warned:0};
+var $=function(i){return document.getElementById(i)};
+function lang(){return $('lang').value}
+function analyse(t){t=t.toLowerCase();var sc=0,cats={},hit=[];for(var c in G){G[c].forEach(function(k){if(t.indexOf(k)>-1){var w=STRONG.indexOf(k)>-1?2:1;sc+=w;cats[c]=(cats[c]||0)+w;hit.push(k)}})}
+ var top=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]})[0]||'None';return{score:sc,level:sc>=4?'scam':sc>=2?'sus':'safe',cat:top,hit:hit}}
+function speak(s){try{var u=new SpeechSynthesisUtterance(s);u.lang={en:'en-IN',hi:'hi-IN',ta:'ta-IN'}[lang()];speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function steps(n){for(var i=0;i<4;i++){$('s'+i).className='st'+(i<n?' done':i==n?' on':'')}}
+function wave(on){$('wv').className='wave'+(on?' on':'')}
+function show(ic,m,s){$('ic').textContent=ic;$('ms').textContent=m;$('sy').textContent=s||''}
+function feed(t,cls){var f=$('fd');if(f.querySelector('.note'))f.innerHTML='';var d=document.createElement('div');d.textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'  '+t;f.insertBefore(d,f.firstChild)}
+function houses(on){var hs=$('hs').children;for(var i=0;i<hs.length;i++){(function(i){setTimeout(function(){hs[i].className='h'+(on?' w':'');hs[i].textContent=on?'🔔':'🏠'},on?i*250:0)})(i)}}
+function run(){if(S.busy)return;var t=$('tx').value.trim();if(!t)return;S.busy=true;houses(false);steps(0);show('🔍','Detecting…','Analysing on the device');
+ var a=analyse(t);
+ setTimeout(function(){steps(1);var L=TXT[lang()],m=L[a.level];
+  show(a.level=='safe'?'✅':a.level=='sus'?'⚠️':'🚨',a.level=='safe'?'Safe':a.level=='sus'?'Suspicious':'Scam detected',m);wave(true);speak(m);
+  setTimeout(function(){wave(false);if(a.level=='safe'){steps(4);S.busy=false;return}
+   steps(2);var r={time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),cat:a.cat,level:a.level,text:t,dev:'Device 01 · Village A'};
+   if(S.online){r.route='Internet';S.reports.push(r)}else{r.route='SMS / low-bandwidth';S.queue.push(r)}
+   upd();$('sy').textContent=S.online?'Report sent via Internet':'Offline: report saved on the device and will send when a route is available';
+   setTimeout(function(){steps(3);houses(true);feed('Village alert: '+a.cat+'. '+L.al);$('sy').textContent='Village warned through the local network';
+    setTimeout(function(){steps(4);S.busy=false},2000)},1400)},2600)},1200)}
+function upd(){$('q').textContent='Report queue: '+S.queue.length+(S.queue.length&&!S.online?' (waiting for network)':'');
+ var hi=S.reports.filter(function(r){return r.level=='scam'}).length;$('n1').textContent=S.reports.length;$('n2').textContent=hi;$('n3').textContent=S.queue.length;
+ var cnt={};S.reports.forEach(function(r){cnt[r.cat]=(cnt[r.cat]||0)+1});var ks=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]});
+ $('bars').innerHTML=ks.length?ks.map(function(k){return '<div class="bar"><span class="l">'+k+'</span><div class="t"><div class="f" style="width:'+Math.round(cnt[k]/S.reports.length*100)+'%"></div></div><b>'+cnt[k]+'</b></div>'}).join(''):'<div class="note">No reports yet. Run a check on the Box tab.</div>';
+ $('rl').innerHTML=S.reports.length?S.reports.slice().reverse().map(function(r){var d=document.createElement('div');d.textContent=r.text;return '<div class="rep'+(r.level=='sus'?' s':'')+'"><b>'+r.cat+'</b> <span class="tag">'+(r.level=='scam'?'high risk':'suspicious')+'</span> <span class="tag">'+r.route+'</span><br>'+d.innerHTML+'<br><span class="note">'+r.dev+' · '+r.time+'</span></div>'}).join(''):'<div class="note">Nothing received.</div>'}
+$('net').onclick=function(){S.online=!S.online;$('net').textContent='Network: '+(S.online?'Online':'Offline');
+ if(S.online&&S.queue.length){S.queue.forEach(function(r){r.route='Internet (delayed)';S.reports.push(r)});S.queue=[];feed('Network back: queued reports sent to the dashboard')}upd()};
+$('go').onclick=run;
+$('vf').onclick=function(){if(S.busy)return;var ok=$('cid').value!='0',m=VT[lang()][ok?'ok':'no'];steps(4);show(ok?'✅':'⚠️',ok?'Caller verified':'Caller not verified',m);wave(true);speak(m);setTimeout(function(){wave(false)},2000)};
+$('bc').onclick=function(){if(!S.reports.length){return}var cnt={};S.reports.forEach(function(r){cnt[r.cat]=(cnt[r.cat]||0)+1});var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]})[0];
+ feed('Institution warning: '+top+' scams are rising in your area. '+TXT[lang()].al);houses(true);$('bc').textContent='Warning broadcast ✓'; setTimeout(function(){$('bc').textContent='Broadcast targeted warning to villages'},2500)};
+$('chips').innerHTML=SAMPLES.map(function(s,i){return '<button class="b chip" data-i="'+i+'">'+s[0]+'</button>'}).join('');
+$('chips').onclick=function(e){var i=e.target.getAttribute('data-i');if(i!==null)$('tx').value=SAMPLES[i][1]};
+$('hs').innerHTML=new Array(8).join('0').split('0').map(function(){return '<div class="h">🏠</div>'}).join('');
+function tab(n){$('v1').className=n==1?'':'hide';$('v2').className=n==2?'':'hide';$('tb1').className='tab'+(n==1?' on':'');$('tb2').className='tab'+(n==2?' on':'');upd()}
+$('tb1').onclick=function(){tab(1)};$('tb2').onclick=function(){tab(2)};
+</script></body></html>
